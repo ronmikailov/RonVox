@@ -68,5 +68,5 @@ its install footprint and supply-chain risk outweigh it at this size.
 
 ## Action Items
 
-1. [ ] Ron reviews ADR-0001…0010 and marks each Accepted or Rejected.
+1. [ ] Ron reviews the ADRs and marks each Accepted or Rejected.
 2. [ ] Add a rule to the repo's agent instructions: read `docs/decisions/` before changing architecture.

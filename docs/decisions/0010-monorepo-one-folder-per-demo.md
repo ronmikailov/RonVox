@@ -1,6 +1,6 @@
 # ADR-0010: Keep all demos in one repository, one folder per business
 
-**Status:** Proposed
+**Status:** Superseded by [ADR-0011](0011-one-engine-with-business-profiles.md) (2026-11-28)
 **Date:** 2026-11-27
 **Deciders:** Ron Mikhailov
 

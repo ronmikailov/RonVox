@@ -1,20 +1,23 @@
 # Ronvox — working AI demos for small businesses
 
-Each demo is a complete fictional business: a premium website, an AI receptionist that actually answers customers,
-books appointments and hands off to a person, and a dashboard that shows the owner what happened.
-Built by **Ron Mikhailov (Ronvox)**, a technical builder in Israel who
-delivers custom websites, automations, AI agents and internal tools.
+One engine that turns any small business into a working demo: a premium website, an AI receptionist that answers
+customers, books and hands off to a person, an owner dashboard, and a marketing autopilot view. Each business is a
+profile file, so a demo tailored to a new lead's kind of business takes hours, not weeks.
+Built by **Ron Mikhailov (Ronvox)**, a technical builder in Israel who delivers custom websites, automations, AI agents
+and internal tools.
 
-> All businesses here are fictional and every site is labelled **דמו** (demo). No real customers, reviews or results.
+> Sample businesses are fictional and every site is labelled **דמו** (demo). No real customers, reviews or results.
 
-## Demos
+## Sample profiles
 
-| Business | What it shows | Status |
+| Business | Action the receptionist books | Status |
 |---|---|---|
-| **[Manof — physiotherapy clinic](clinic/)** (Hebrew) | Site + AI receptionist that books slots + owner dashboard | Deploying, live link coming this week |
-| Real-estate office | Lead qualification and viewing scheduling | Next |
-| Restaurant | Reservations, menu questions, private events | Planned |
-| Studio / service pro | Quotes, portfolio questions, consultation booking | Planned |
+| **[Manof — physiotherapy clinic](clinic/)** (Hebrew) | Treatment appointment | Built; testing before the live link |
+| Real-estate office | Property viewing | Planned (profile) |
+| Restaurant | Table reservation, private events | Planned (profile) |
+| Studio / service pro | Consultation, quote request | Planned (profile) |
+
+The engine refactor (one engine + profiles) and the improvement loop are specified in [`docs/`](docs/README.md).
 
 ![Manof clinic website with the AI receptionist in the hero](docs/manof-site.png)
 

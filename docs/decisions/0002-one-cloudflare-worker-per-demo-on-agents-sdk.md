@@ -1,4 +1,4 @@
-# ADR-0002: Build each demo as one Cloudflare Worker on the Agents SDK
+# ADR-0002: Build the demos as a Cloudflare Worker on the Agents SDK
 
 **Status:** Proposed
 **Date:** 2026-11-27
@@ -59,10 +59,10 @@ lock-in to Cloudflare, acceptable for demos.
 
 ## Consequences
 
-- Easier: new demo = copy the folder, change content and prompt.
+- Easier: a new business is a new profile, not new code (ADR-0011).
 - Harder: local development of the AI part needs a Cloudflare login.
 - Revisit: for client projects that must run elsewhere, keep tools in plain functions so the agent layer can move.
 
 ## Action Items
 
-1. [ ] Keep `clinic/` as the template; add a short "how to clone a demo" section to `docs/`.
+1. [ ] Refactor `clinic/` into the engine with profiles (ADR-0011).

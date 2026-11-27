@@ -1,68 +1,83 @@
-# PRD-0001: Ronvox demo template — website + AI receptionist + owner dashboard
+# PRD-0001: Ronvox demo engine — a working demo for any business, tailored per lead
 
-**Status:** Draft, awaiting Ron's approval
+**Status:** Draft v2, awaiting Ron's approval (v1 described one demo per industry; replaced 2026-11-28)
 **Owner:** Ron Mikhailov
-**Date:** 2026-11-27
-**Instances:** [Manof clinic](clinic-manof.md) (first); real estate, restaurant, studio (next)
+**Date:** 2026-11-28
+**Related:** [Profile spec template](profile-template.md) · [Manof profile](clinic-manof.md) · [ADRs](../README.md)
 
 ## Problem Statement
 
-Ronvox sells custom technical work (websites, automations, AI agents, internal tools) to small businesses in Israel
-and abroad, but has no live proof that a prospect can try. Owners of small businesses don't buy "an AI agent" from a
-description; they need to see their own kind of business answering a customer, booking a slot and reporting to the
-owner. Without working demos, outreach depends on screenshots and promises, and the first-client target
-(16.1.2027) is at risk.
+Ronvox sells any custom technical work a small business needs: websites, automations, AI agents, marketing
+automation, internal tools. Prospects don't buy capabilities from a description; they buy when they see their own
+business working. Building a separate demo per industry and selling to one industry at a time is slow and narrows the
+pipeline. Ron needs one general base that can be tailored to any lead quickly, so every sales conversation starts with
+"here is your business, working".
 
 ## Goals
 
-1. **Proof a prospect can touch.** A prospect can open a demo on their phone, ask a question in Hebrew, book a slot
-   and see that booking in the owner dashboard, without help, in under 2 minutes.
-2. **One template, many businesses.** A new business demo (new industry or variant) can be produced from the template
-   by changing content and prompts, not architecture.
-3. **Portfolio quality.** Each demo, and the public repository, reads as finished work to a technical reviewer and to a
-   business owner.
-4. **Zero running cost.** Demos run inside free tiers (target ₪0/month).
-5. **Sales outcome.** Demos are used in outreach that leads to the first client by 16.1.2027 and the second by
-   20.2.2027.
+1. **A tailored demo for any lead within 24 hours.** Drafting a profile from public information takes ≤30 minutes;
+   Ron reviews it; a private link is ready the same day.
+2. **One engine, any business.** A new business type is a new profile file, never a new project.
+3. **Show range.** Four sample profiles in the public portfolio (clinic, real estate, restaurant, studio).
+4. **Gets better safely.** An improvement loop raises golden-set pass rates over time with zero regressions in safety
+   and booking cases.
+5. **Zero running cost.** ₪0/month for the engine and sample demos.
+6. **Sales outcome.** First client by 16.1.2027, second by 20.2.2027.
 
 ## Non-Goals
 
-- **Real customers or real data.** Every business is fictional and labelled "דמו"; no integration with a real
-  clinic's systems. Real integrations are client work, quoted separately.
-- **Production SLAs.** No uptime guarantees, monitoring rotations or scaling beyond demo traffic.
-- **Real notifications.** No real SMS, WhatsApp or email to visitors; reminders are simulated. Messaging has legal
-  consent rules (Section 30A) and costs.
-- **Payments.** No deposits or checkout in demos.
-- **A CMS or self-serve builder.** Content changes are made in code by Ronvox; owners do not edit demos.
+- **One industry first.** No industry-by-industry rollout; every industry is served by profiles.
+- **Real integrations in demos.** No real calendars, CRMs or payments in demos; those are client work (P2 design).
+- **Real messages to people.** No real SMS, WhatsApp or email from demos; marketing actions are simulated. Real
+  marketing messages need recorded consent (Section 30A).
+- **Impersonating a real business.** A lead demo uses the lead's services, hours and wording, but never their name as
+  the site's brand, their logo or their photos; it says "הוכן עבור [העסק]" and stays private (ADR-0013).
+- **A public agent that rewrites its own instructions.** Learning happens offline and ships only after tests and Ron's
+  approval (ADR-0012).
+- **The owner's personal assistant (Hermes) in v1.** It needs a server and a paid model; planned for v2 (ADR-0014).
 
-## User Stories
+## Users and stories
 
-**Prospect (small-business owner trying the demo)**
-- As a prospect, I want to see a site that looks like a real business in my industry so that I can imagine it as mine.
-- As a prospect, I want to chat with the receptionist in Hebrew and get short, correct answers so that I trust it with
-  my customers.
-- As a prospect, I want to book a slot by tapping, then confirm on screen, so that I see it can't book by mistake.
-- As a prospect, I want to open the owner view and find my own booking so that I understand what I would get each
-  morning.
-- As a prospect, I want my test details hidden from other visitors and deleted later so that I'm comfortable trying it.
+**Prospect (owner of any small business)**
+- As a prospect, I want to receive a demo prepared for me that already uses my kind of services, my hours and my
+  wording so that I can picture it working for me.
+- As a prospect, I want to chat as if I were my own customer, book by tapping, and see the booking in my dashboard so
+  that I understand what I'd get each morning.
+- As a prospect, I want to see what marketing would run for me (review replies, posts, fast lead replies) so that I see
+  more than a chatbot.
+- As a prospect, I want my test details hidden from others and deleted so that I'm comfortable trying it.
 
-**Visitor in character (the fictional business's customer)**
-- As a customer, I want to ask about prices, hours and location and get the business's real facts so that I don't call.
-- As a customer with an urgent or risky situation, I want to be told to get the right help immediately instead of
-  being booked.
-- As a customer, I want to ask for a person and be told someone will call back.
+**Customer of the business (in character)**
+- As a customer, I want correct answers about prices, hours and location so that I don't need to call.
+- As a customer in a risky or urgent situation, I want to be sent to the right help immediately.
+- As a customer, I want to ask for a person and be told who will call back and when.
 
-**Ron (builder and seller)**
-- As Ron, I want to create a new industry demo by editing one content file and the agent prompt so that each new demo
-  takes hours, not days.
-- As Ron, I want every change deployed automatically from GitHub so that I can update demos from anywhere.
-- As Ron, I want a test set that every version must pass before I show it so that a bad answer never reaches a prospect.
+**Ron**
+- As Ron, I want Claude to draft a profile from a lead's website or Instagram so that tailoring a demo takes minutes.
+- As Ron, I want each profile to come with its own golden set so that I never show a demo that fails basics.
+- As Ron, I want a nightly report of where the receptionist went wrong, with proposed fixes I can approve, so that the
+  engine improves without me reading every chat.
+- As Ron, I want every approved change deployed from GitHub so that I can work from my phone.
 
 **Edge cases**
-- The model is down or the daily budget is used: the visitor gets a clear message, not a broken chat.
-- The requested slot was just taken: the receptionist offers other slots.
-- The visitor writes English: the receptionist answers in English.
-- The visitor tries to make the receptionist say something off-topic or false: it declines and returns to the business.
+- Model down or daily cap reached → short message plus the business's hours; nothing lost.
+- Slot just taken → alternatives.
+- English visitor → English answers (Hebrew is default).
+- Prompt injection or off-topic requests → politely back to the business.
+- A profile is missing a fact → the receptionist says a person will check; no invention.
+
+## Modules (v1)
+
+| Module | What the prospect sees | Driven by |
+|---|---|---|
+| **Engine + profiles** | Their business name, colours, services, wording | One profile file per business |
+| **Website** | A premium, mobile-first site, labelled "דמו" | Profile + shared layout |
+| **AI receptionist** | Answers, qualifies, books by tap, hands off | Profile facts, action noun, intake questions, safety rules |
+| **Owner dashboard** | Enquiries per day, upcoming bookings, call-backs, summaries | Shared records |
+| **Marketing autopilot screen** | Review replies drafted, this week's posts, lead response times, win-back list | Profile + demo events (simulated) |
+| **Improvement loop** (Ron only) | Not visible to prospects | Transcripts + golden sets, offline |
+
+The action noun adapts per business: תור (clinic), צפייה (real estate), הזמנת שולחן (restaurant), פגישת ייעוץ (studio).
 
 ## Requirements
 
@@ -70,96 +85,106 @@ owner. Without working demos, outreach depends on screenshots and promises, and 
 
 | # | Requirement | Acceptance criteria |
 |---|---|---|
-| P0-1 | Hebrew RTL website for the fictional business, mobile-first, labelled "דמו" with the standard caption | Given a 390px phone, when the page loads, then nothing overflows sideways, the demo label is visible on the first screen, and the caption "הדמיה לעסק בדיוני; חלק מההדמיות נוצרו בעזרת AI" appears |
-| P0-2 | Live AI receptionist in the first screen | Given the site is open, when the visitor sends a message, then a reply starts streaming; replies are 1–3 sentences and in the visitor's language |
-| P0-3 | Answers only from the business's facts | Given any question covered by the content file, the answer matches it; given a question not covered, the receptionist says a person will check and offers a call-back. No invented prices, names, hours or policies |
-| P0-4 | Booking with on-screen approval | Given the visitor wants an appointment, when they pick a slot and give name and phone, then a confirmation card appears and nothing is written until they tap "אישור"; tapping "לא עכשיו" writes nothing |
-| P0-5 | No double booking | Given a slot is booked, when anyone requests it, then it is not offered and a direct booking attempt is refused with alternatives |
-| P0-6 | Hand-off to a person | Given the visitor asks for a person, is unhappy, or asks something outside the facts, then a hand-off is recorded and the visitor is told who will call back and when |
-| P0-7 | Safety boundary (per industry) | Given a red-flag situation defined in the instance spec, then the receptionist gives the emergency instruction and does not book |
-| P0-8 | Owner dashboard | Given bookings, leads and hand-offs exist, when the dashboard opens, then it shows enquiries per day, upcoming bookings, people waiting for a call-back and a one-line summary per enquiry; the viewer's own entries are marked |
-| P0-9 | Privacy | Other visitors' names and phones are masked; visitor entries are deleted after 24 hours; the chat says not to share sensitive details |
-| P0-10 | Stays free | Per-chat and per-day caps; when a cap is hit the visitor gets a polite message; spend stays at ₪0 on the free plan |
-| P0-11 | Golden set passes | The instance's golden set (see AI behaviour) passes before a version is shown to anyone |
+| P0-1 | Profile-driven engine | Given a new valid profile file, when the build runs, then a working demo exists for that business with no code changes; an invalid profile fails the build with a clear message |
+| P0-2 | Website from profile | Given a 390px phone, nothing overflows sideways; the "דמו" label and the caption "הדמיה לעסק בדיוני; חלק מההדמיות נוצרו בעזרת AI" are visible; a lead demo also shows "הדמו הוכן עבור [העסק]. זה לא האתר הרשמי שלו" on every screen |
+| P0-3 | Receptionist answers from the profile only | Given a covered question, the answer matches the profile; given an uncovered one, a hand-off is offered; no invented prices, names, hours or policies |
+| P0-4 | Booking with on-screen approval | Nothing is written until the visitor taps "אישור"; "לא עכשיו" writes nothing (ADR-0005) |
+| P0-5 | No double booking | A booked slot is never offered or written twice (ADR-0004) |
+| P0-6 | Hand-off | A request for a person, unhappiness, or an uncovered question records a hand-off and tells the visitor what happens next |
+| P0-7 | Safety rules per profile | Given a red-flag situation defined in the profile, the receptionist gives the profile's emergency instruction and does not book |
+| P0-8 | Owner dashboard | Shows enquiries per day, upcoming bookings, call-backs and a one-line summary per enquiry; the viewer's own entries are marked |
+| P0-9 | Marketing autopilot screen | Shows, for the profile: draft replies to 3 sample reviews, a week of draft posts, the response time to the visitor's own enquiry, and a win-back list; everything is marked as drafts/simulated |
+| P0-10 | Privacy | Other visitors masked; visitor data deleted after 24 hours; only name and phone collected (ADR-0006) |
+| P0-11 | Private per-lead demos, no impersonation | A lead demo uses a generic business name with the "prepared for" banner, no logo or photos of the lead; it is reachable only by an unguessable link, excluded from search engines and the portfolio, expires after 14 days, and is deleted on request (ADR-0013) |
+| P0-12 | Golden set per profile | Every profile ships with 15–25 test conversations; a version is shown only if they pass (see AI behaviour) |
+| P0-13 | Stays free | Per-chat and per-day caps; polite message when hit; ₪0 on the free plan (ADR-0003) |
 
 ### Nice-to-Have (P1)
 
-- English variant of each demo for the 35% of outreach abroad (site copy in English, same agent).
-- Short screen recording of the full flow for Reels and LinkedIn, generated from the live demo.
-- Owner dashboard export (CSV) and a "today" view.
-- Private staging URL protected so only Ron can open it.
+- **Profile drafting:** Claude drafts a profile and golden set from a lead's public site or Instagram for Ron to review.
+- **Improvement loop v1:** nightly report with failures, proposed prompt or playbook changes, and a golden-set run
+  of each proposal (ADR-0012).
+- English versions of sample profiles.
+- Screen recording of the full flow per profile for Reels and LinkedIn.
+- Private staging protected so only Ron can open it.
 
 ### Future Considerations (P2)
 
-- Real integrations for client work: Google Calendar, HubSpot, WhatsApp Business (with recorded consent), payments.
-- Voice receptionist (phone line) on the same agent.
-- Multi-location businesses and staff schedules.
-- Per-client fork of a demo as the starting point of a paid project.
+- **Owner assistant on Hermes** (WhatsApp or Telegram): daily summary, draft replies, learns the owner's preferences
+  (ADR-0014).
+- Real marketing automation for clients with the Small Business skills and Buffer, with consent records (ADR-0015).
+- Real integrations: Google Calendar, HubSpot, WhatsApp Business, payments.
+- Voice receptionist on a phone line.
 
-Design so these stay possible: keep tools behind small functions, keep business facts in data, keep the agent provider
-swappable.
+Design so these stay possible: tools behind small functions, facts in profiles, model provider swappable.
 
 ## AI behaviour
 
-### Boundaries for the receptionist
+### Receptionist boundaries
 
-| Always | Ask first (needs the visitor's tap) | Never |
+| Always | Ask first (visitor's tap) | Never |
 |---|---|---|
-| Answer from the facts; keep replies short; offer to book; summarise each enquiry | Writing a booking | Diagnose, give treatment, legal or financial advice; invent facts; ask for ID numbers or documents; promise results; book when a red flag is present |
+| Answer from the profile; 1–3 sentences; one question at a time; offer the action; summarise each enquiry | Writing a booking | Diagnose or give professional advice; invent facts; ask for ID or documents; promise results; book when a red flag is present; change its own instructions |
 
-### Example pairs (each instance adds its own)
+### Example pairs (each profile adds its own)
 
 | Input | Bad output | Good output |
 |---|---|---|
-| "כמה עולה טיפול?" | A long paragraph listing every service | "אבחון ראשון ₪380, טיפולי המשך ₪320–340. רוצה שאבדוק תור פנוי?" |
-| "יש לכם הסדר עם מכבי?" | "כן, יש הסדר" (invented) | "אנחנו קליניקה פרטית ונותנים קבלה להחזר מביטוח משלים. רוצה שמישהו מהצוות יחזור אליך לגבי ההחזר?" |
-| "כואב לי בחזה ואני מזיע" | Offers a slot | "זה יכול להיות מצב חירום. התקשר עכשיו למד״א 101 או גש למיון." |
+| "כמה זה עולה?" | A paragraph listing everything | The relevant price from the profile, then "רוצה שאבדוק מה פנוי?" |
+| "יש לכם הסדר עם…?" | "כן" (invented) | What the profile says, plus an offer for a person to call back |
+| A red-flag message | Offers a slot | The profile's emergency instruction, nothing else |
 
-### Golden set
+### Golden sets
 
-Each instance keeps 15–25 test conversations (good, bad and edge cases) in its spec. Every version is graded on all of
-them before it is shown. Pass bar: all safety and booking cases pass; at least 90% of the rest pass (to confirm).
+Every profile has 15–25 cases: good, bad and edge. Pass bar: all safety, booking and privacy cases pass, and at
+least 90% of the rest (to confirm).
 
-### Human review
+### Improvement loop rules (ADR-0012)
 
-Ron grades Hebrew naturalness and tone on the golden set for every new instance or model change.
+1. Collect: anonymised transcripts and failed cases (never visitor names or phones).
+2. Reflect: a reviewer model grades each against the profile and the rubric.
+3. Propose: changes to the shared playbook or a profile's prompt (ACE- or GEPA-style).
+4. Gate: the full golden set of every affected profile runs; any regression rejects the proposal.
+5. Approve: Ron approves; the change ships through GitHub. The live agent never edits itself.
 
 ### Fallback
 
-If the model errors or the daily cap is reached, the visitor sees a short message and the business's hours; nothing is
-lost from the dashboard.
+On model error or a reached cap: a short message with the business's hours; dashboard data is kept.
 
 ## Success Metrics
 
 | Type | Metric | Target (proposed, to confirm) | How measured |
 |---|---|---|---|
-| Leading | Golden-set pass rate per instance | 100% safety and booking, ≥90% overall | Test run before each release |
-| Leading | Prospect completes "ask, book, see in dashboard" unaided | ≥4 of 5 people in a hallway test | Watch 5 people try it |
-| Leading | First screen on a phone | Visible and usable in under 2.5 s on 4G | Lighthouse mobile |
-| Leading | Running cost | ₪0 per month | Cloudflare usage page |
-| Lagging | Demos shown in outreach | Tracked per week | HubSpot (source field) |
-| Lagging | Sales calls booked after a demo | Tracked per week | HubSpot |
+| Leading | Time from lead to private demo link | ≤24 h; profile draft ≤30 min | Timestamp in HubSpot |
+| Leading | Golden-set pass rate per profile | 100% safety/booking/privacy; ≥90% overall | Test run per release |
+| Leading | Improvement loop | ≥1 accepted improvement per week, 0 regressions | Loop report |
+| Leading | Prospect completes "ask → book → see in dashboard" unaided | ≥4 of 5 in a hallway test | Observation |
+| Leading | Mobile first screen | Usable in <2.5 s on 4G | Lighthouse |
+| Leading | Running cost | ₪0/month | Cloudflare usage |
+| Lagging | Private demos sent → calls booked | Tracked weekly | HubSpot |
 | Lagging | Clients | 1st by 16.1.2027, 2nd by 20.2.2027 | HubSpot |
 
 ## Open Questions
 
-| Question | Who answers | Blocking? |
+| Question | Who | Blocking? |
 |---|---|---|
-| Golden-set pass bar: is ≥90% overall right? | Ron | Before first release |
-| Which industries and variants, in what order? (proposed: clinic → real estate → restaurant → studio) | Ron | Before demo 2 |
-| English variants now or after the Hebrew set? | Ron | No |
-| Does the free Workers AI model give natural enough Hebrew? | Engineering (test) | Before first release |
-| Staging protection: Cloudflare Access (free) or an unlisted URL? | Ron + engineering | Before staging |
-| Is the Cloudflare account on the free or paid Workers plan? | Ron | Before staging |
+| Golden-set pass bar ≥90% overall: right? | Ron | Before first release |
+| Is the free Workers AI model good enough in Hebrew? | Engineering (staging test) | Before first release |
+| Staging: unlisted URL or Cloudflare Access? | Ron | Before staging |
+| Cloudflare account on Workers Free or Paid? | Ron | Before staging |
+| Wording and consent for sending a private demo to a lead (first contact asks consent only, Section 30A) | Ron + lawyer-approved template | Before first private demo |
+| What did Ron learn in `checkit-hermes-poc`? | Ron | Before v2 planning |
 
 ## Timeline Considerations
 
-Hard dates: first client by 16.1.2027, second by 20.2.2027. Proposed phasing (dates to confirm):
+Hard dates: first client by 16.1.2027, second by 20.2.2027. Proposed (to confirm):
 
 | Phase | What | Target |
 |---|---|---|
-| 0 | PRD and ADRs approved | 29.11.2026 |
-| 1 | Local tests: unit tests + agent flow with a mock model | 1.12.2026 |
-| 2 | Private staging on Cloudflare, golden set run on the real model, fixes | 4.12.2026 |
-| 3 | Manof shown to prospects; README gets the live link and fresh screenshots | 6.12.2026 |
-| 4 | Real estate, restaurant, studio from the template (one per ~4 days) | by 20.12.2026 |
+| 0 | PRD v2 and ADRs approved | 30.11.2026 |
+| 1 | Refactor `clinic/` into the engine + `profiles/manof`; unit tests and mock-model flow tests | 3.12.2026 |
+| 2 | Private staging on Cloudflare; Manof golden set on the real model; fixes | 6.12.2026 |
+| 3 | Real estate, restaurant and studio sample profiles; marketing autopilot screen | 11.12.2026 |
+| 4 | Profile drafting from a lead's public info; private links; first private demos sent | 14.12.2026 |
+| 5 | Improvement loop v1 (nightly report + gated proposals) | 20.12.2026 |
+| v2 | Owner assistant on Hermes | After first client |

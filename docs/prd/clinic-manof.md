@@ -1,9 +1,10 @@
-# Instance spec: Manof — physiotherapy clinic (Hebrew)
+# Profile spec: Manof — physiotherapy clinic (Hebrew, sample)
 
-**Parent PRD:** [PRD-0001 demo template](0001-demo-template.md)
-**Code:** [`clinic/`](../../clinic/) · Worker `manof-demo`
+**Parent PRD:** [PRD-0001 demo engine](0001-demo-template.md) · **Template:** [profile spec](profile-template.md)
+**Code:** [`clinic/`](../../clinic/) today; moves to the engine as `profiles/manof` (ADR-0011) · Worker `manof-demo`
+**Kind:** sample (fictional business)
 **Status:** Built, not yet tested on the real model
-**Date:** 2026-11-27
+**Date:** 2026-11-27, updated 2026-11-28
 
 ## The business (fictional)
 
