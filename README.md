@@ -66,6 +66,12 @@ flowchart LR
 - **Privacy by default.** Visitors see their own entries in full; everyone else's names and phone numbers are masked,
   and visitor data is deleted after 24 hours.
 
+## Requirements and decisions
+
+The product requirements and every architecture decision, with the options considered, are in [`docs/`](docs/):
+[PRD](docs/prd/0001-demo-template.md) · [Manof golden test set](docs/prd/clinic-manof.md) ·
+[Architecture decision records](docs/README.md#architecture-decisions-decisions).
+
 ## Work with me
 
 I build this kind of system for real businesses, with your tools, your calendar and your CRM.
